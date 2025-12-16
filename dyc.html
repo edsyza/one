@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘万圣节礼物</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #e9ecef;
+        }
+        .init-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            z-index: 100;
+        }
+        .init-popup h3 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .init-popup h3 img {
+            width: 24px;
+            margin-right: 8px;
+        }
+        .init-popup p {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .init-popup button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+        }
+        .tip-box {
+            position: fixed;
+            padding: 12px 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            color: #000;
+            z-index: 50;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tip-box .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="init-popup">
+        <h3>礼物</h3>
+        <p>您有一份礼物，确定要打开吗？</p>
+        <button id="openBtn">确定</button>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const tips = [
+            "记得好好护肤",
+            "你超棒的",
+            "好好爱自己",
+            "保持好心情",
+            "顺顺利利",
+            "愿所有烦恼都消失",
+            "每天都要元气满满",
+            "我想你了",
+            "天冷了，多穿衣服",
+            "要相信自己奥"
+        ];
+        const colors = [
+            "rgba(255, 223, 230, 0.8)",
+            "rgba(224, 255, 230, 0.8)",
+            "rgba(230, 247, 255, 0.8)",
+            "rgba(240, 240, 255, 0.8)",
+            "rgba(250, 240, 230, 0.8)",
+            "rgba(230, 255, 240, 0.8)",
+            "rgba(255, 248, 220, 0.8)",
+            "rgba(245, 245, 255, 0.8)",
+            "rgba(230, 240, 255, 0.8)",
+            "rgba(250, 235, 215, 0.8)"
+        ];
+        const icon = "https://img.icons8.com/fluency/48/000000/two-hearts.png";
+
+        openBtn.addEventListener('click', function() {
+            document.querySelector('.init-popup').style.display = 'none';
+             const total = 100; // 总弹窗数量（可自定义）
+    for (let i = 0; i < total; i++) {
+        // 循环使用 tips 中的内容（避免内容重复时手动添加）
+        const tip = tips[i % tips.length]; 
+        // 循环使用 colors 中的颜色（防止颜色不足）
+        const color = colors[i % colors.length];
+        
+        setTimeout(() => {
+            const tipBox = document.createElement('div');
+            tipBox.className = 'tip-box';
+            tipBox.style.backgroundColor = color;
+            tipBox.style.top = `${Math.random() * 60 + 20}%`;
+            tipBox.style.left = `${Math.random() * 60 + 20}%`;
+            tipBox.innerHTML = `<img src="${icon}" class="icon" alt="爱心">${tip}`;
+            document.body.appendChild(tipBox);
+            tipBox.style.zIndex = 50 + i;
+        }, i * 100); // 每个弹窗间隔100ms出现
+    }
+});
+    </script>
+</body>
+</html>
